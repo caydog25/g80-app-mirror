@@ -1,0 +1,12 @@
+# Mirror options. A copy of this file in Documents/mirror/config.txt on the card wins.
+# MIRROR_OPTS: imirror options. -M 4 -E = the usbmux link and the secure lockdown session after the
+# phone's first hello (car-proven 2026-12-29). -Z = ask for the picture size below the way Mirract does.
+MIRROR_OPTS=-M 4 -E -Z
+# MIRROR_SIZE: the box asked of the iPhone. Square (Mirract's policy): the iPhone keeps its long side at 1280
+# and may send a wide picture when it is turned sideways. 1280x720 gave a portrait 590x1280 picture only.
+MIRROR_SIZE=1280x1280
+# MIRROR_CROP: a turned iPhone sends a square picture with the wide screen as a band across the middle;
+# 1 = zoom so the band fills the screen, 0 = show the whole square.
+MIRROR_CROP=1
+# MIRROR_SAMPLE: 1 = keep the first 30 MB of each picture shape in Documents/mirror (for diagnosis).
+MIRROR_SAMPLE=0

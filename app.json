@@ -1,0 +1,2 @@
+{"id":"mirror","name":"Mirror","version":7,"exec":"bin/mirror","icon":"data/icon.png",
+ "protocol":"g80app/1","resident":false,"min_free_mb":20,"order":6,"lang":["en"]}
