@@ -9,12 +9,13 @@ on:
 
 jobs:
   release:
-    runs-on: macos-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     env:
       G80_PLATFORM: ${{ github.workspace }}/g80-platform
       G80_SAFETY: ${{ github.workspace }}/g80-safety
+      LSAN_OPTIONS: suppressions=${{ github.workspace }}/.github/lsan.supp:print_suppressions=0
     steps:
       - name: Checkout app
         uses: actions/checkout@v4
@@ -43,7 +44,8 @@ jobs:
 
       - name: Install build dependencies
         run: |
-          brew install llvm lld
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang lld llvm pkg-config file binutils libcairo2-dev libfreetype-dev libfontconfig-dev libsqlite3-dev libx11-dev
 
       - name: Cache sysroot debs
         uses: actions/cache@v4

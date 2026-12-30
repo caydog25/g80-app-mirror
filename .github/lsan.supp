@@ -1,0 +1,2 @@
+# fontconfig keeps its cache for the life of the process
+leak:libfontconfig.so

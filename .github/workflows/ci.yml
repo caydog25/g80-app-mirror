@@ -8,12 +8,13 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: macos-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     env:
       G80_PLATFORM: ${{ github.workspace }}/g80-platform
       G80_SAFETY: ${{ github.workspace }}/g80-safety
+      LSAN_OPTIONS: suppressions=${{ github.workspace }}/.github/lsan.supp:print_suppressions=0
     steps:
       - name: Checkout app
         uses: actions/checkout@v4
@@ -30,8 +31,10 @@ jobs:
           repository: VladislavEkimtcov/g80-safety
           path: g80-safety
 
-      - name: Install llvm and lld
-        run: brew install llvm lld
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang lld llvm pkg-config file binutils libcairo2-dev libfreetype-dev libfontconfig-dev libsqlite3-dev libx11-dev
 
       - name: Cache sysroot debs
         uses: actions/cache@v4
